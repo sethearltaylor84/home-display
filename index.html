@@ -60,9 +60,10 @@
   /* ---------- Dashboard mode ---------- */
   #dashboard {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #0e1013;
+    height: 100%; /* iOS 12 Safari needs an explicit height or the grid rows shrink to their content */
     padding: 2.2vmin; box-sizing: border-box;
     display: grid; grid-gap: 2.2vmin;
-    grid-template-columns: 1fr 1.32fr; grid-template-rows: 0.95fr 1.05fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); grid-template-rows: minmax(0, 0.95fr) minmax(0, 1.05fr);
     grid-template-areas: "clock photo" "weather events";
   }
   .card { background: #191c21; border-radius: 2.4vmin; overflow: hidden; position: relative; min-height: 0; min-width: 0; }
@@ -98,7 +99,7 @@
   .empty { color: #8f96a3; font-size: 2.6vmin; }
   .ev-list { position: absolute; top: 7.4vmin; left: 3.6vmin; right: 3.6vmin; bottom: 2vmin; overflow: hidden; }
   @media (orientation: portrait) {
-    #dashboard { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1.25fr 1fr; grid-template-areas: "clock clock" "photo photo" "weather events"; }
+    #dashboard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "clock clock" "photo photo" "weather events"; }
     .c-clock { -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: flex-end; align-items: flex-end; -webkit-justify-content: space-between; justify-content: space-between; }
     .c-clock .time { font-size: 13vmin; }
     .c-clock .right { text-align: right; }
@@ -143,7 +144,7 @@
   @-webkit-keyframes tk { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(-100%,0,0); } }
   @keyframes tk { from { transform: translate3d(0,0,0); } to { transform: translate3d(-100%,0,0); } }
   body.has-ticker .ov { bottom: 6vmin; padding-bottom: 3vmin; }
-  body.has-ticker #dashboard { bottom: 6vmin; }
+  body.has-ticker #dashboard { bottom: auto; height: -webkit-calc(100% - 6vmin); height: calc(100% - 6vmin); }
 
   /* ---------- Chrome ---------- */
   #modeBtn {
@@ -197,7 +198,7 @@
    ========================================================================= */
 var CONFIG = {
   // Paste the Web app URL from your Google Apps Script deployment (ends in /exec)
-  DATA_URL: 'https://script.google.com/macros/s/AKfycbwDPIq900Ykza3rgrXCcWm3kzH15I_oPDHl1H_jNC1tN4nvEmG_HXkKpmNyKBAQR0dY/exec',
+  DATA_URL: 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE',
 
   DEFAULT_MODE: 'slideshow',     // 'slideshow' or 'dashboard'
   SLIDE_SECONDS: 20,             // photo change in slideshow mode
