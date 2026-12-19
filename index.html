@@ -150,17 +150,28 @@
   /* ---------- Bathroom mode ---------- */
   #bath {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #000; color: #f2ede4;
+    height: 100%; /* iOS 12 Safari needs an explicit height for grid rows */
     font-family: 'Doto', 'Courier New', monospace; font-weight: 900; text-transform: uppercase;
     font-variation-settings: 'ROND' 100;
-    padding: 3.4vmin 4vmin 2vmin; box-sizing: border-box;
-    display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+    padding: 1.8vmin; box-sizing: border-box;
+    display: grid; grid-gap: 1.6vmin;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "clock clock now" "clock clock fc" "date cal cal";
   }
-  body.has-ticker #bath { bottom: 6vmin; }
-  #bath.night { color: #e0901f; -webkit-justify-content: center; justify-content: center; }
-  #bath.night .b-wxrow, #bath.night .b-cal { display: none; }
-  .b-clockrow { display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; -webkit-align-items: flex-end; align-items: flex-end; -webkit-flex: none; flex: none; }
-  .ftile { position: relative; width: 46vmin; height: 34vmin; margin: 0 1vmin; -webkit-perspective: 80vmin; perspective: 80vmin; }
-  .ftile .half, .ftile .flap { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #111; }
+  body.has-ticker #bath { bottom: auto; height: -webkit-calc(100% - 6vmin); height: calc(100% - 6vmin); }
+  .b-panel { position: relative; background: #0c0c0c; border-radius: 2.6vmin; min-width: 0; min-height: 0; overflow: hidden;
+    display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+  .b-clock { grid-area: clock; }
+  .b-now { grid-area: now; }
+  .b-fc { grid-area: fc; }
+  .b-datep { grid-area: date; }
+  .b-cal { grid-area: cal; -webkit-align-items: stretch; align-items: stretch; -webkit-justify-content: flex-start; justify-content: flex-start; }
+
+  .b-clockrow { display: -webkit-flex; display: flex; }
+  .ftile { position: relative; width: 30vmin; height: 25vmin; margin: 0 0.8vmin; -webkit-perspective: 80vmin; perspective: 80vmin; }
+  .ftile .half, .ftile .flap { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #151515; }
   .ftile .top, .ftile .ftop { top: 0; border-radius: 1.8vmin 1.8vmin 0 0; }
   .ftile .bot, .ftile .fbot { bottom: 0; border-radius: 0 0 1.8vmin 1.8vmin; }
   .ftile canvas { position: absolute; left: 0; width: 100%; height: 200%; }
@@ -170,34 +181,46 @@
   .ftile .ftop { -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; }
   .ftile .fbot { -webkit-transform-origin: 50% 0; transform-origin: 50% 0; }
   .ftile .seam { position: absolute; left: 0; right: 0; top: 50%; height: 0.5vmin; margin-top: -0.25vmin; background: #000; z-index: 3; }
-  .b-ampm { font-size: 4.6vmin; line-height: 1; margin: 0 0 0.6vmin 0.6vmin; width: 7vmin; }
-  .b-ampm-spacer { width: 7vmin; margin-right: 0.6vmin; }
-  .b-date { text-align: center; font-size: 4.8vmin; letter-spacing: 0.06em; margin-top: 2vmin; -webkit-flex: none; flex: none; }
-  .b-wxrow { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-flex: none; flex: none;
-    margin-top: 2.6vmin; padding-top: 2.6vmin; border-top: 0.3vmin solid #222; }
-  .b-now { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-flex: none; flex: none; margin-right: 3vmin; }
+  .b-ampm { text-align: right; font-size: 4.6vmin; line-height: 1; margin-top: 1.6vmin; padding-right: 0.8vmin; }
+
+  .b-now .row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
   .b-now canvas { width: 11vmin; height: 11vmin; margin-right: 2.4vmin; }
-  .b-now .tp { font-size: 11vmin; line-height: 1; white-space: nowrap; }
-  .b-now .ds { font-size: 2.8vmin; margin-top: 0.8vmin; white-space: nowrap; }
-  .b-hours { -webkit-flex: 1; flex: 1; min-width: 0; display: -webkit-flex; display: flex; }
-  .b-hr { -webkit-flex: 1; flex: 1; text-align: center; font-size: 2.6vmin; min-width: 0; }
-  .b-hr canvas { display: block; width: 5vmin; height: 5vmin; margin: 0.9vmin auto; }
-  .b-hr .tp { font-size: 3.6vmin; }
+  .b-now .tp { font-size: 13vmin; line-height: 1; white-space: nowrap; }
+  .b-now .ds { font-size: 3vmin; margin-top: 1.6vmin; white-space: nowrap; text-align: center; }
+  .b-now .hl { font-size: 3vmin; margin-top: 0.6vmin; white-space: nowrap; text-align: center; }
+
+  .b-hours { display: -webkit-flex; display: flex; width: 100%; }
+  .b-hr { -webkit-flex: 1; flex: 1; text-align: center; font-size: 2.8vmin; min-width: 0; }
+  .b-hr canvas { display: block; width: 5.4vmin; height: 5.4vmin; margin: 1vmin auto; }
+  .b-hr .tp { font-size: 3.8vmin; }
+  .b-hr .pp { font-size: 2.4vmin; height: 2.8vmin; margin-top: 0.4vmin; }
   .b-hr .pp, .b-dim { opacity: 0.6; }
-  .b-hr .pp { font-size: 2.3vmin; height: 2.8vmin; margin-top: 0.4vmin; }
-  .b-cal { position: relative; -webkit-flex: 1; flex: 1; min-height: 0; margin-top: 2.6vmin; border-top: 0.3vmin solid #222; }
-  .b-cal-list { position: absolute; top: 2.2vmin; left: 0; right: 0; bottom: 0; overflow: hidden; }
-  .b-day { font-size: 2.7vmin; opacity: 0.6; margin: 1.6vmin 0 0.4vmin; }
+
+  .b-date { text-align: center; line-height: 1.15; }
+  .b-date .dw { font-size: 6vmin; }
+  .b-date .dm { font-size: 5vmin; margin-top: 0.6vmin; }
+
+  .b-cal-list { position: absolute; top: 2.6vmin; left: 3vmin; right: 3vmin; bottom: 2vmin; overflow: hidden; }
+  .b-day { font-size: 2.7vmin; opacity: 0.6; margin: 1.4vmin 0 0.3vmin; }
   .b-day.first { margin-top: 0; }
-  .b-ev { display: -webkit-flex; display: flex; font-size: 3.6vmin; line-height: 1.4; }
-  .b-ev .t { -webkit-flex: none; flex: none; width: 21vmin; }
+  .b-ev { display: -webkit-flex; display: flex; font-size: 3.4vmin; line-height: 1.4; }
+  .b-ev .t { -webkit-flex: none; flex: none; width: 20vmin; }
   .b-ev .n { -webkit-flex: 1; flex: 1; min-width: 0; }
-  .b-empty { font-size: 3.2vmin; opacity: 0.6; }
+  .b-empty { font-size: 3vmin; opacity: 0.6; text-align: center; padding: 0 2vmin; }
+
   @media (orientation: portrait) {
-    .ftile { width: 38vmin; height: 28vmin; }
-    .b-wxrow { -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: stretch; align-items: stretch; }
-    .b-now { margin: 0 0 2.4vmin; -webkit-justify-content: center; justify-content: center; }
+    #bath { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.8fr);
+      grid-template-areas: "clock clock" "now fc" "date cal"; }
+    .b-fc .b-hours { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+    .b-fc .b-hr { -webkit-flex: 0 0 50%; flex: 0 0 50%; margin: 1vmin 0; }
   }
+
+  /* Night: just the amber clock and date */
+  #bath.night { color: #e0901f; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 3fr) minmax(0, 1fr);
+    grid-template-areas: "clock" "date"; }
+  #bath.night .b-now, #bath.night .b-fc, #bath.night .b-cal { display: none; }
+  #bath.night .b-panel { background: transparent; }
+  #bath.night .b-datep { -webkit-justify-content: flex-start; justify-content: flex-start; }
   body.mode-bath #ticker { background: #000; border-top: 0.3vmin solid #222; color: #f2ede4;
     font-family: 'Doto', 'Courier New', monospace; font-weight: 900; text-transform: uppercase; font-size: 3.2vmin; }
   body.mode-bath #ticker .tk-label { background: #f2ede4; color: #000; font-weight: 900; font-size: 2.8vmin; }
@@ -207,7 +230,7 @@
   body.mode-bath #ticker .tk-dot { color: #444; }
   body.mode-bath #modeBtn { opacity: 0.18; }
   body.bath-night #ticker { display: none; }
-  body.bath-night #bath { bottom: 0; }
+  body.bath-night #bath { height: 100%; }
 
   /* ---------- Chrome ---------- */
   #modeBtn {
@@ -250,18 +273,16 @@
 </div>
 
 <div id="bath" class="hidden">
-  <div class="b-clockrow">
-    <div class="b-ampm-spacer"></div>
-    <div class="ftile" id="bHour"></div>
-    <div class="ftile" id="bMin"></div>
-    <div class="b-ampm" id="bAmpm"></div>
-  </div>
-  <div class="b-date" id="bDate"></div>
-  <div class="b-wxrow">
-    <div class="b-now" id="bNow"></div>
-    <div class="b-hours" id="bHours"></div>
-  </div>
-  <div class="b-cal"><div class="b-cal-list" id="bEvents"></div></div>
+  <section class="b-panel b-clock" id="bClock">
+    <div>
+      <div class="b-clockrow"><div class="ftile" id="bHour"></div><div class="ftile" id="bMin"></div></div>
+      <div class="b-ampm" id="bAmpm"></div>
+    </div>
+  </section>
+  <section class="b-panel b-now" id="bNow"></section>
+  <section class="b-panel b-fc"><div class="b-hours" id="bHours"></div></section>
+  <section class="b-panel b-datep"><div class="b-date" id="bDate"></div></section>
+  <section class="b-panel b-cal"><div class="b-cal-list" id="bEvents"></div></section>
 </div>
 
 <div id="ticker" class="hidden"><div class="tk-track" id="tkTrack"></div><div class="tk-label">NEWS</div></div>
@@ -712,7 +733,7 @@ var CONFIG = {
     var ctx = cv.getContext('2d'), W = cv.width, H = cv.height, col = bathColors();
     ctx.clearRect(0, 0, W, H);
     var cols = 11, rows = 7;
-    var p = Math.min(W / (cols + 2.2), H / (rows + 2.6));
+    var p = Math.min(W / (cols + 1.2), H / (rows + 2.6));
     var gx = (W - cols * p) / 2, gy = (H - rows * p) / 2;
     var width = str.length * 6 - 1, start = Math.floor((cols - width) / 2);
     var on = [], off = [];
@@ -793,11 +814,23 @@ var CONFIG = {
     hourTile.set(CONFIG.CLOCK_24H ? pad(h) : String(h % 12 || 12), animate);
     minTile.set(pad(now.getMinutes()), animate);
     $('bAmpm').textContent = CONFIG.CLOCK_24H ? '' : (h < 12 ? 'AM' : 'PM');
-    $('bDate').textContent = DAYS_LONG[now.getDay()] + ' \u00b7 ' + MONTHS[now.getMonth()] + ' ' + now.getDate();
+    $('bDate').innerHTML = '<div class="dw">' + DAYS_LONG[now.getDay()] + '</div><div class="dm">' +
+      MONTHS[now.getMonth()] + ' ' + now.getDate() + '</div>';
+  }
+  // Make the two clock tiles as large as their panel allows
+  function sizeTiles() {
+    var panel = $('bClock'), W = panel.clientWidth, H = panel.clientHeight;
+    if (!W || !H) return;
+    var gap = W * 0.016, ampmH = $('bAmpm').offsetHeight + H * 0.03;
+    var tw = Math.min((W * 0.94 - 4 * gap) / 2, (H * 0.9 - ampmH) * 1.2);
+    var th = Math.min(tw / 0.95, H * 0.9 - ampmH); // tall cards, like a real flip clock
+    each([$('bHour'), $('bMin')], function (el) {
+      el.style.width = Math.floor(tw) + 'px'; el.style.height = Math.floor(th) + 'px'; el.style.margin = '0 ' + Math.floor(gap) + 'px';
+    });
   }
   function bathRedraw() {
     if (state.mode !== 'bath') return;
-    hourTile.redraw(); minTile.redraw(); paintIcons();
+    sizeTiles(); hourTile.redraw(); minTile.redraw(); paintIcons();
   }
 
   function hourLabel(h) {
@@ -810,14 +843,14 @@ var CONFIG = {
     if (!w) { $('bNow').innerHTML = '<div class="b-empty">Waiting for weather…</div>'; $('bHours').innerHTML = ''; return; }
     var cur = wx(w.code, w.isDay), todayKey = keyOf(new Date()), today = null;
     each(w.days || [], function (d) { if (d.date === todayKey) today = d; });
-    $('bNow').innerHTML = '<canvas data-icon="' + iconKey(w.code, w.isDay) + '"></canvas><div>' +
-      '<div class="tp">' + w.temp + '°</div><div class="ds">' + esc(cur.t) + '</div>' +
-      (today ? '<div class="ds b-dim">H ' + today.hi + '° L ' + today.lo + '°</div>' : '') + '</div>';
+    $('bNow').innerHTML = '<div class="row"><canvas data-icon="' + iconKey(w.code, w.isDay) + '"></canvas>' +
+      '<div class="tp">' + w.temp + '°</div></div><div class="ds">' + esc(cur.t) + '</div>' +
+      (today ? '<div class="hl b-dim">H ' + today.hi + '° L ' + today.lo + '°</div>' : '');
 
-    // Next 24 hours, every 3 hours, starting with the next full hour
+    // Next 24 hours, every 6 hours, starting with the next full hour
     var now = new Date(), nowKey = todayKey + 'T' + pad(now.getHours()), upcoming = [], html = '';
     each(w.hours || [], function (hr) { if (hr.time && hr.time.slice(0, 13) > nowKey) upcoming.push(hr); });
-    for (var i = 0; i < upcoming.length && i < 24; i += 3) {
+    for (var i = 0; i < upcoming.length && i < 24; i += 6) {
       var hr = upcoming[i];
       html += '<div class="b-hr"><div>' + hourLabel(+hr.time.slice(11, 13)) + '</div>' +
         '<canvas data-icon="' + iconKey(hr.code, hr.isDay) + '"></canvas>' +
